@@ -122,6 +122,18 @@ class String
 	{
 		return obj < *this;
 	}
+	bool operator>=(const String &obj)const
+	{
+		return (*this > obj) || (*this == obj);
+	}
+	bool operator<=(const String &obj)const
+	{
+		return (*this < obj) || (*this == obj);
+	}
+	bool operator!=(const String &obj)const
+	{
+		return !(*this == obj);
+	}
 	void display()
 	{
 		cout << s << endl;
@@ -134,10 +146,37 @@ class String
 	{
 		delete[] s;
 	}
+	friend istream& operator>>(istream &in,String &obj);
+	friend ostream& operator<<(ostream &out,const String &obj);
 };
+istream& operator>>(istream &in,String &obj)
+{
+	char t[100];
+	in>>t;
+	delete [] obj.s;
+	obj.len=0;
+	while(t[obj.len]!='\0')
+		obj.len++;
+	obj.s=new char[obj.len+1];
+	for(int i=0;i<obj.len;i++)
+		obj.s[i]=t[i];
+	obj.s[obj.len]='\0';
+	return in;
+}
+ostream& operator<<(ostream &out,const String &obj)
+{
+	out << obj.s;
+	return out;
+}
 int main()
 {
-	String s1("Embedded "),s2("Systems"),s3,s4("hello"),s5("hello"),s6("world"),s7("madam"),s8("hello",2),s9("hello",1,3),s10(5,'A');
+	String s1("Embedded "),s2("Systems"),s3,s4("hello"),
+	       s5("hello"),s6("world"),s7("madam"),s8("hello",2),
+	       s9("hello",1,3),s10(5,'A'),s11;
+	cout << "Enter String" << endl;
+	cin >> s11;
+	s11.display();
+	cout << s11 << endl; 
 	s3=s1+s2;
 	cout << "s1:";
 	s1[0]='e';
@@ -161,6 +200,18 @@ int main()
 		cout << "Same" << endl;
 	else
 		cout << "Not Same" << endl;
+	if(s1>=s2)
+		cout << "s1 is greater or equal" << endl;
+	else
+		cout << "s1 is smaller" << endl;
+	if(s1<=s2)
+		cout << "s1 is smaller or equal" << endl;
+	else
+		cout << "s1 is greater" << endl;
+	if(s1!=s2)
+		cout << "Not same" << endl;
+	else
+		cout << "same" << endl;
 	cout << s1[0] << endl;
 	cout << s1[1] << endl;
 	cout << "Length of s1:" << s1.length() << endl;
